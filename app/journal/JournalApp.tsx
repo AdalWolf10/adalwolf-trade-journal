@@ -60,6 +60,7 @@ type DailyJournal = {
   createdAt?: number;
   date: string;
   htfBias: string;
+  onp: string;
   id: string;
   narrative: string;
   orm: string;
@@ -264,7 +265,7 @@ type AttachmentPreviewState = {
 };
 
 type TradeTextField = "notes";
-type DailyTextField = "htfBias" | "orm" | "narrative" | "reviewNotes";
+type DailyTextField = "htfBias" | "onp" | "orm" | "narrative" | "reviewNotes";
 
 type TextEditorTarget =
   | {
@@ -602,6 +603,7 @@ function defaultDailyJournal(date = currentDateKey()): DraftDailyJournal {
     breakevenTrades: 0,
     date,
     htfBias: "",
+    onp: "",
     narrative: "",
     orm: "",
     priceActionRating: 0,
@@ -1175,6 +1177,7 @@ function dailyJournalSheetRows(journals: DailyJournal[]): SheetCell[][] {
       "Date",
       "Day",
       "HTF Bias",
+      "Overnight Price (ONP)",
       "ORM",
       "Narrative",
       "Price Action Rating",
@@ -1192,6 +1195,7 @@ function dailyJournalSheetRows(journals: DailyJournal[]): SheetCell[][] {
       journal.date,
       dayName(journal.date),
       journal.htfBias,
+      journal.onp,
       journal.orm,
       journal.narrative,
       journal.priceActionRating,
@@ -1528,6 +1532,7 @@ function noteKeywordRows(trades: ExitTrade[], journals: DailyJournal[]) {
     ...trades.flatMap((trade) => [trade.notes, trade.tags, trade.exitType]),
     ...journals.flatMap((journal) => [
       journal.htfBias,
+      journal.onp,
       journal.orm,
       journal.narrative,
       journal.reviewNotes,
@@ -3370,6 +3375,7 @@ function normalizeDailyJournal(value: unknown): DailyJournal | null {
     createdAt: Number.isFinite(createdAt) ? createdAt : undefined,
     date: journal.date,
     htfBias: textValue(journal.htfBias),
+    onp: textValue(journal.onp),
     id: journal.id.trim(),
     narrative: textValue(journal.narrative),
     orm: textValue(journal.orm),
@@ -3386,6 +3392,7 @@ function draftFromDailyJournal(journal: DailyJournal): DraftDailyJournal {
     breakevenTrades: journal.breakevenTrades,
     date: journal.date,
     htfBias: journal.htfBias,
+    onp: journal.onp,
     narrative: journal.narrative,
     orm: journal.orm,
     priceActionRating: journal.priceActionRating,
@@ -6110,6 +6117,30 @@ export default function Home({ initialView = "dashboard" }: { initialView?: Jour
         </div>
         <div className="field-with-tool">
           <div className="field-label-row">
+            <span>Overnight Price (ONP)</span>
+            <button
+              className="field-tool-button"
+              type="button"
+              onClick={() =>
+                openExpandedTextEditor({
+                  field: "onp",
+                  label: "Overnight Price (ONP)",
+                  scope: "daily",
+                })
+              }
+            >
+              Expand
+            </button>
+          </div>
+          <textarea
+            aria-label="Overnight Price (ONP)"
+            rows={3}
+            value={dailyDraft.onp}
+            onChange={(event) => updateDailyDraft("onp", event.target.value)}
+          />
+        </div>
+        <div className="field-with-tool">
+          <div className="field-label-row">
             <span>ORM</span>
             <button
               className="field-tool-button"
@@ -7441,6 +7472,10 @@ export default function Home({ initialView = "dashboard" }: { initialView?: Jour
                     <section className="notion-block">
                       <span>HTF Bias</span>
                       <p>{selectedDailyJournal.htfBias || "--"}</p>
+                    </section>
+                    <section className="notion-block">
+                      <span>Overnight Price (ONP)</span>
+                      <p>{selectedDailyJournal.onp || "--"}</p>
                     </section>
                     <section className="notion-block">
                       <span>ORM</span>

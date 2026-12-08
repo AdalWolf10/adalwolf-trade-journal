@@ -11,6 +11,7 @@ type JournalPayload = {
   id?: unknown;
   narrative?: unknown;
   orm?: unknown;
+  onp?: unknown;
   priceActionRating?: unknown;
   reviewNotes?: unknown;
   tags?: unknown;
@@ -183,6 +184,7 @@ function parsePayload(payload: JournalPayload) {
       htfBias: cleanText(payload.htfBias, 500),
       narrative: cleanText(payload.narrative, 12000),
       orm: cleanText(payload.orm, 1000),
+      onp: cleanText(payload.onp, 1000),
       priceActionRating,
       reviewNotes: cleanText(payload.reviewNotes, 12000),
       tags: cleanTags(payload.tags),

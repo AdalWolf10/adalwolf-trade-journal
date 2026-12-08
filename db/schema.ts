@@ -28,6 +28,7 @@ export const dailyJournals = sqliteTable(
     id: text("id").primaryKey(),
     date: text("date").notNull(),
     htfBias: text("htf_bias").notNull().default(""),
+    onp: text("onp").notNull().default(""),
     orm: text("orm").notNull().default(""),
     narrative: text("narrative").notNull().default(""),
     priceActionRating: real("price_action_rating").notNull().default(0),

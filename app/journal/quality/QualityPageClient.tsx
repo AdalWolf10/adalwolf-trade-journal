@@ -47,6 +47,7 @@ type DailyJournal = {
   createdAt?: number;
   date: string;
   htfBias: string;
+  onp: string;
   id: string;
   narrative: string;
   orm: string;
@@ -393,6 +394,7 @@ function normalizeDailyJournal(value: unknown): DailyJournal | null {
     createdAt: numberValue(journal.createdAt) || undefined,
     date,
     htfBias: textValue(journal.htfBias),
+    onp: textValue(journal.onp),
     id: textValue(journal.id) || crypto.randomUUID(),
     narrative: textValue(journal.narrative),
     orm: textValue(journal.orm),
@@ -728,6 +730,7 @@ function noteKeywordRows(trades: ExitTrade[], journals: DailyJournal[]) {
     ...trades.flatMap((trade) => [trade.notes, trade.tags, trade.exitType]),
     ...journals.flatMap((journal) => [
       journal.htfBias,
+      journal.onp,
       journal.orm,
       journal.narrative,
       journal.reviewNotes,

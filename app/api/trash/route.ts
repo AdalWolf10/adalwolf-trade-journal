@@ -269,6 +269,7 @@ function restoreDailyJournalPayload(payload: unknown): typeof dailyJournals.$inf
     id,
     narrative: textField(journal, "narrative", 12000),
     orm: textField(journal, "orm", 1000),
+    onp: textField(journal, "onp", 1000),
     priceActionRating: numberField(journal, "priceActionRating"),
     reviewNotes: textField(journal, "reviewNotes", 12000),
     tags: textField(journal, "tags", 600),

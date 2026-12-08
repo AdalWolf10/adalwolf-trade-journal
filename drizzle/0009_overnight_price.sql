@@ -1,0 +1,1 @@
+ALTER TABLE `daily_journals` ADD `onp` text DEFAULT '' NOT NULL;
